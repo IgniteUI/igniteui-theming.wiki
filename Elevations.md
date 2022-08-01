@@ -22,7 +22,7 @@ Each item in the list has to have a name and has to make use of a box-shadow fun
 )
 ```
 
-To use the mixin simply include it where you need it like this: 
+To use the mixin simply include it where you need it for example at a :root level: 
 
 ```SCSS
 :root {
