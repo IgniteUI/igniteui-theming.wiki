@@ -71,6 +71,8 @@ This will output
 
 The box-shadow function is used to sort out a list of valid only box-shadows. It accepts a list of shadows and returns a transformed list based on the value of the `--ig-elevation-factor` variable.
 
+Using the factor variable we can easily modify all our shadows by changing a single value.
+
 ```SCSS
 var(--ig-elevation-factor, 1);
 
@@ -83,8 +85,6 @@ box-shadow((0 0 2px 3px black, 0 6px 9px orange))
   0 calc(--ig-elevation-factor * 6px) calc(--ig-elevation-factor * 9px) orange
 )
 ```
-
-Using the factor variable you can modify all your shadows by changing a single value.
 
 ## Elevation
 
