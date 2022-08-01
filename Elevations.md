@@ -33,9 +33,9 @@ The mixin will produce CSS variables for each shadow in the elevation list.
 
 ```SCSS
 :root {
-  -ig-elevation-small: ...
-  -ig-elevation-medium: ...
-  -ig-elevation-large: ...
+  --ig-elevation-small: ...;
+  --ig-elevation-medium: ...;
+  --ig-elevation-large: ...;
 }
 ```
 
@@ -43,7 +43,7 @@ The newly produced CSS properties can be used in a usual way
 
 ```SCSS
 .my-class {
-   box-shadow: var(-ig-elevation-medium)
+   box-shadow: var(--ig-elevation-medium)
 }
 ```
 
@@ -61,7 +61,7 @@ This will output
 
 ```SCSS
 .my-class {
-   box-shadow: var(-ig-elevation-small)
+   box-shadow: var(--ig-elevation-small)
 }
 ```
 
