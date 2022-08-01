@@ -16,7 +16,7 @@ Each item in the list has to have a name and use a box-shadow function to provid
 
 ```SCSS
 (
-   small: box-shadow(0 .125rem .25rem #333)
+   small: box-shadow(0 .125rem .25rem rgba(0 0 0 / 75%)
 )
 ```
 
