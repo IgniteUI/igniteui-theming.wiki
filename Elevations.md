@@ -2,7 +2,7 @@
 
 ## Elevations
 
-The elevations mixin accepts an SCSS list of elevations as shown in the example below.
+The `@elevations` mixin accepts an SCSS list of elevations as shown in the example below.
 
 ```SCSS
 $elevations: (
@@ -28,7 +28,7 @@ Now to use the mixin you can simply include it where you need it like this:
 }
 ```
 
-The mixin will produce CSS variables for each shadow in the elevation list.
+The mixin is used to produce CSS variables for each shadow in the elevation list.
 
 ```SCSS
 -ig-elevation-small: ...
@@ -36,7 +36,7 @@ The mixin will produce CSS variables for each shadow in the elevation list.
 -ig-elevation-large: ...
 ```
 
-Now you can use the newly produced CSS properties in the usual way.
+The newly produced CSS properties can be used anywhere, for example:
 
 ```SCSS
 .my-class {
@@ -46,7 +46,7 @@ Now you can use the newly produced CSS properties in the usual way.
 
 ## Elevation
 
-You can also use the **ig-elevation** mixin to include a box shadow by its name. The mixin accepts only one argument: the shadow name.
+You can also use the **@elevation** mixin to include a box shadow by its name. The mixin accepts only one argument: the shadow name.
 
 ```SCSS
 .my-class {
@@ -82,3 +82,17 @@ box-shadow((0 0 2px 3px black, 0 6px 9px orange))
 ```
 
 Using the factor variable you can modify all your shadows by changing a single value.
+
+## Elevation
+
+The **elevation** function is used to include a box shadow by its name. The function accepts only one argument: the shadow name
+
+```SCSS
+@function elevation($name) {
+    @return var(--ig-elevation-#{$name});
+}
+```
+
+
+
+
