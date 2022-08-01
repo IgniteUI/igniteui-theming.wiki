@@ -54,7 +54,7 @@ You can also use the **ig-elevation** mixin to do the same thing. The mixin acce
    @include elevation(small);
 ```
 
-# Elevation functions
+# Functions
 
 ## box-shadow();
 
