@@ -1,6 +1,6 @@
 # Mixins 
 
-## elevations
+## Elevations
 
 The `elevations` mixin accepts a list of elevations and it is used to produce CSS variables for each shadow in that list.
 
