@@ -88,7 +88,7 @@ box-shadow((0 0 2px 3px black, 0 6px 9px orange))
 
 ## Elevation
 
-The **elevation** function is used to include a box shadow by its name. The function accepts only one argument: the shadow name
+The **elevation** function is used to return a box-shadow variable by its name. The function accepts only one argument: the shadow name
 
 ```SCSS
 @function elevation($name) {
