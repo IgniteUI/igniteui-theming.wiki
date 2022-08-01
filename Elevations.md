@@ -46,13 +46,21 @@ Now you can use the newly produced CSS properties in the usual way.
 
 ## Elevation
 
-You can also use the **ig-elevation** mixin to do the same thing. The mixin accepts only one argument: the shadow name.
-
+You can also use the **ig-elevation** mixin to include a box shadow by its name. The mixin accepts only one argument: the shadow name.
 
 ```SCSS
 .my-class {
    @include elevation(small);
+}
 ```
+
+```SCSS
+.my-class {
+   box-shadow: var(-ig-elevation-small)
+}
+```
+
+This will output
 
 # Functions
 
