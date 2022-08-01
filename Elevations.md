@@ -66,7 +66,7 @@ This will output
 
 # Functions
 
-## box-shadow();
+## box-shadow
 
 The box-shadow function is used to sort out a list of valid only box-shadows. It accepts a list of shadows and returns a transformed list based on the value of the `--ig-elevation-factor` variable.
 
