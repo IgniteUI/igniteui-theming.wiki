@@ -36,7 +36,7 @@ The mixin will produce CSS variables for each shadow in the elevation list.
 -ig-elevation-large: ...
 ```
 
-Now you can use your newly produced CSS properties as you usually do.
+Now you can use the newly produced CSS properties in the usual way.
 
 ```SCSS
 .my-class {
