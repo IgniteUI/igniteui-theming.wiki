@@ -12,7 +12,7 @@ $elevations: (
 );
 ```
 
-Each item in the list has to have a name and a box-shadow
+Each item in the list has to have a name and use a box-shadow function to provide the shadow value.
 
 ```SCSS
 (
