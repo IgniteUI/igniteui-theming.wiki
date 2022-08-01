@@ -56,7 +56,7 @@ You can also use the **ig-elevation** mixin to include a box shadow by its name.
 
 This will output
 
-```CSS
+```SCSS
 .my-class {
    box-shadow: var(-ig-elevation-small)
 }
