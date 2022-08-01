@@ -1,4 +1,4 @@
-The **elevetions** are all about **box-shadow**, the mixin `@mixin elevations()` provide you whit a way to generate custom CSS properties for your own elevations.
+# Mixins 
 
 ## Elevations
 
@@ -44,7 +44,7 @@ Now you can use your newly produced CSS properties as you usually do.
 }
 ```
 
-## Elevation mixin
+## Elevation
 
 You can also use the **ig-elevation** mixin to do the same thing. The mixin accepts only one argument: the shadow name.
 
