@@ -2,7 +2,9 @@
 
 ## Elevations
 
-The `@elevations` mixin accepts an SCSS list of elevations as shown in the example below.
+The `@elevations` mixin accepts an SCSS list of elevations and it is used to produce CSS variables.
+
+First, define a list of box shadows as it shown in the example below
 
 ```SCSS
 $elevations: (
@@ -12,7 +14,7 @@ $elevations: (
 );
 ```
 
-Each item in the list has to have a name and use a box-shadow function to provide the shadow value.
+Each item in the list has to have a name and has to make use of a box-shadow function in order to provide the shadow value.
 
 ```SCSS
 (
@@ -28,7 +30,7 @@ To use the mixin simply include it where you need it like this:
 }
 ```
 
-The mixin is used to produce CSS variables for each shadow in the elevation list.
+The mixin will produce CSS variables for each shadow in the elevation list.
 
 ```SCSS
 -ig-elevation-small: ...
