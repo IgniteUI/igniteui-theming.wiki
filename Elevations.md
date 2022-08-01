@@ -20,7 +20,7 @@ Each item in the list has to have a name and use a box-shadow function to provid
 )
 ```
 
-Now to use the mixin you can simply include it where you need it like this: 
+To use the mixin simply include it where you need it like this: 
 
 ```SCSS
 :root {
