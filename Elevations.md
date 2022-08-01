@@ -1,8 +1,8 @@
 # Mixins 
 
-## Elevations
+## elevations
 
-The `@elevations` mixin accepts a list of elevations and it is used to produce CSS variables for each shadow in that list.
+The `elevations` mixin accepts a list of elevations and it is used to produce CSS variables for each shadow in that list.
 
 First, define a list of box shadows as shown in the example below:
 
@@ -49,7 +49,7 @@ The newly produced CSS properties can be used in a usual way
 
 ## Elevation
 
-You can also use the **@elevation** mixin to include a box shadow by its name. The mixin accepts only one argument: the shadow name.
+You can also use the **elevation** mixin to include a box shadow by its name. The mixin accepts only one argument: the shadow name.
 
 ```SCSS
 .my-class {
