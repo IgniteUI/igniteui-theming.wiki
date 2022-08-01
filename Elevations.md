@@ -4,7 +4,7 @@
 
 The `elevations` mixin accepts a list of elevations and it is used to produce CSS variables for each shadow in that list.
 
-First, define a list of box shadows as shown in the example below:
+First, we define a list of elevations
 
 ```SCSS
 $elevations: (
@@ -22,7 +22,7 @@ Each item in the list has to have a name and has to make use of a box-shadow fun
 )
 ```
 
-To use the mixin simply include it where you need to access the produced CSS variables, for example at the :root level:
+To use the mixin simply include it where you need to access the produced CSS variables, for example at the :root level
 ```SCSS
 :root {
     @include elevations($elevations);
@@ -39,7 +39,7 @@ The mixin will produce CSS variables for each shadow in the elevation list.
 }
 ```
 
-The newly produced CSS properties can be used in a usual way
+The newly produced CSS variables can be used in a usual way
 
 ```SCSS
 .my-class {
