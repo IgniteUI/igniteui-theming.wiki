@@ -22,8 +22,7 @@ Each item in the list has to have a name and has to make use of a box-shadow fun
 )
 ```
 
-To use the mixin simply include it where you need use the producer CSS variables, for example at a :root level: 
-
+To use the mixin simply include it where you need to access the produced CSS variables, for example at the :root level:
 ```SCSS
 :root {
     @include elevations($elevations);
@@ -33,12 +32,14 @@ To use the mixin simply include it where you need use the producer CSS variables
 The mixin will produce CSS variables for each shadow in the elevation list.
 
 ```SCSS
--ig-elevation-small: ...
--ig-elevation-medium: ...
--ig-elevation-large: ...
+:root {
+  -ig-elevation-small: ...
+  -ig-elevation-medium: ...
+  -ig-elevation-large: ...
+}
 ```
 
-The newly produced CSS properties can be used anywhere, for example:
+The newly produced CSS properties can be used in a usual way
 
 ```SCSS
 .my-class {
