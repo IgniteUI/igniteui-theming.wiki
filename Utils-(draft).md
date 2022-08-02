@@ -43,7 +43,7 @@ The extend function is used to extend a map with the values of another map/s. It
 ## Math
 
 ### to-fixed
-The `to-fixed()` functions accept two arguments `$number` and `$precision`, where the `$precision` is used to tell how many digits should appear after the decimal point of the $number.
+The `to-fixed()` functions accept two arguments `$number` and `$precision`, where the `$precision` is used to tell how many digits should appear after the decimal point of the `$number`.
 
 ```SCSS
 @function to-fixed($number, $precision: 2) {
