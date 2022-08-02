@@ -66,7 +66,7 @@ The function returns true if the scope where it's called is the root of the docu
 }
 ```
 
-Here is an example to check if the current scope is root and include the styles if it is.
+Here is an example.
 
 ```SCSS
 @mixin smart-mixin() {
