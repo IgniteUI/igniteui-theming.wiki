@@ -4,7 +4,7 @@
 
 The **type-style** function produces a type style map of values that adheres to the **ITypeStyle** map. It accepts various typography arguments like **$font-family**, **$font-size**, **$font-weight**, etc. and returns a map of all defined type style properties. The code snippet below is part of the **$indigo-type-scale** and demonstrates the usage of the function:
 
-```html
+```scss
 h1: type-style(
       $font-size: rem(96px),
       $font-weight: 200,
@@ -24,7 +24,7 @@ The **type-scale** function produces a type scale map containing type styles tha
 
 The **type-scale-category** function is used for getting a config map for a selected category in the type scale. It takes two parameters: **$scale** - a map reference as produced by the type-scale function, and **$category** - the category for which will be the config map.
 
-```html
+```scss
 // Returns all typographic styles associated with the h1 category
 $h1-type-scale: type-scale-category($type-scale, 'h1');
 ```
@@ -33,7 +33,7 @@ $h1-type-scale: type-scale-category($type-scale, 'h1');
 
 The **em** function is used for converting pixels into relative values such as the **em** unit. To make use of the function users should simply pass a pixel value as the first argument and a **$context** if they want to use a different one instead of the default 16px. For instance:
 
-```html
+```scss
 // Returns 2,625em
 $font-size: em(42px);
 ```
@@ -42,7 +42,7 @@ $font-size: em(42px);
 
 The **rem** function is used for converting pixels into root relative values **rem**. To make use of the function users should simply pass a pixel value as the first argument and a **$context** if they want to use a different one instead of the default 16px. For instance:
 
-```html
+```scss
 // Returns 2,625rem
 $font-size: rem(42px);
 ```
@@ -51,7 +51,7 @@ $font-size: rem(42px);
 
 The **px** function is used for converting relative values (**rem** / **em** ) into pixels. To make use of the function users should simply pass a relative value as the first argument and a **$context** if they want to use a different one instead of the default 16px. For instance:
 
-```html
+```scss
 // Returns 16px
 $font-size: px(1rem);
 ```
@@ -62,7 +62,7 @@ $font-size: px(1rem);
 
 The **type-style** mixin accepts a type category as a parameter and includes all category related styles into a style block. For instance, the following code will add all **h1** styles to the **custom-h1** class:
 
-```html
+```scss
 .custom-h1 {
    @include type-style('h1');
    color: red;
@@ -73,7 +73,7 @@ The **type-style** mixin accepts a type category as a parameter and includes all
 
 The **type-style-vars** mixin transforms a type style map into CSS font variables. It takes two parameters: **$name** - The custom CSS variable name; **$type-style** - A type style map reference as produced by type-style. The following example demonstrates how to assign the **h1** styles to a custom CSS property:
 
-```html
+```scss
 $h1-style: type-scale-category($type-scale, 'h1');
 @include type-style-vars('h1', $h1-style);
 ```
@@ -96,7 +96,7 @@ $type-scale - A type scale map as produced by the type-scale function.
 
 Example:   
 
-```html
+```scss
 // Includes typography variables based on Roboto typeface and Material type scale
 @include typography('Roboto, sans-serif', $material-type-scale);
 ```
@@ -107,7 +107,7 @@ Example:
 
 The type system in Ignite UI Theming is a type scale consisting of 13 different category type styles, defined in the **$ITypeScale** list:
 
-```html
+```scss
 $ITypeScale: (
     h1,
     h2,
@@ -129,7 +129,7 @@ $ITypeScale: (
 
 The **$ITypeStyle** map represents a set of styles, the same for all categories:
 
-```html
+```scss
 $ITypeStyle: (
     font-family: var(--ig-font-family),
     font-size: null,
@@ -147,7 +147,7 @@ $ITypeStyle: (
 
 The **$IElementCategories** is a list of all category type styles that can be mapped to native elements:
 
-```html
+```scss
 $IElementCategories: (
     h1: 'h1',
     h2: 'h2',
