@@ -31,7 +31,6 @@ The _**shade function**_ generates a color shade for a given base color. It's us
 ### Color function
 
 The _**color function**_ retrieves a color from a color palette by passing the source palette map _(optional)_, color name, variant, and opacity _(optional)_ as arguments. It returns the raw color shade or CSS variable reference from the palette.
-
 ```scss
      .my-btn {
         background: color(primary, 200)
@@ -42,7 +41,6 @@ The _**color function**_ retrieves a color from a color palette by passing the s
 ### Contrast-color function
 
 The _**contrast-color function**_ retrieves a contrast text color from a color palette by passing the source palette map(optional), color name, and variant as arguments. It returns the raw color shade or CSS variable reference from the palette.
-
 ```scss
     .my-btn {
         color: contrast-color(primary, 200)
@@ -53,7 +51,10 @@ The _**contrast-color function**_ retrieves a contrast text color from a color p
 ### Text-contrast function
 
 The _**text-contrast function**_ returns a contrast color for a passed color, which can be either black or white or the provided foreground color if it meets the required contrast level. The function accepts three arguments - background, foreground, and contrast(A, AA, or AAA), where the background color is used to return a contrast/foreground color for.
-
+```scss
+    $background: #fff;
+    $contrast-text: text-contrast($background); // #000
+```
 
 ### To-opaque function
 
@@ -63,7 +64,9 @@ The _**to-opaque function**_ mixes two colors to produce an opaque color. It acc
 ### To-hsl function
 
 The _**to-hsl function**_ returns a comma-separated list of hue, saturation, and lightness values for a given color.
-`$hsl-list: to-hsl(#000); // (0deg, 0%, 0%);`
+```scss
+    $hsl-list: to-hsl(#000); // (0deg, 0%, 0%)
+```
 
 
 ### Contrast function
