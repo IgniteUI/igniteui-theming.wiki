@@ -32,9 +32,9 @@ The _**shade function**_ generates a color shade for a given base color. It's us
 
 The _**color function**_ retrieves a color from a color palette by passing the source palette map _(optional)_, color name, variant, and opacity _(optional)_ as arguments. It returns the raw color shade or CSS variable reference from the palette.
 ```scss
-     .my-btn {
-        background: color(primary, 200)
-    }
+.my-btn {
+    background: color(primary, 200)
+}
 ```
 
 
@@ -42,9 +42,9 @@ The _**color function**_ retrieves a color from a color palette by passing the s
 
 The _**contrast-color function**_ retrieves a contrast text color from a color palette by passing the source palette map(optional), color name, and variant as arguments. It returns the raw color shade or CSS variable reference from the palette.
 ```scss
-    .my-btn {
-        color: contrast-color(primary, 200)
-    }
+.my-btn {
+    color: contrast-color(primary, 200)
+}
 ```
 
 
@@ -52,8 +52,8 @@ The _**contrast-color function**_ retrieves a contrast text color from a color p
 
 The _**text-contrast function**_ returns a contrast color for a passed color, which can be either black or white or the provided foreground color if it meets the required contrast level. The function accepts three arguments - background, foreground, and contrast(A, AA, or AAA), where the background color is used to return a contrast/foreground color for.
 ```scss
-    $background: #fff;
-    $contrast-text: text-contrast($background); // #000
+$background: #fff;
+$contrast-text: text-contrast($background); // #000
 ```
 
 ### To-opaque function
@@ -65,7 +65,7 @@ The _**to-opaque function**_ mixes two colors to produce an opaque color. It acc
 
 The _**to-hsl function**_ returns a comma-separated list of hue, saturation, and lightness values for a given color.
 ```scss
-    $hsl-list: to-hsl(#000); // (0deg, 0%, 0%)
+$hsl-list: to-hsl(#000); // (0deg, 0%, 0%)
 ```
 
 
@@ -94,12 +94,52 @@ The _**palette mixin**_ generates CSS variables for a given palette. It accepts 
 
 _**IGrayShades**_ is a map that contains all the shades, generated for the gray color in a palette - **50, 100, 200, 300, 400, 500, 600, 700, 800, and 900**. There are no accent shades generated for the gray color.
 
+```scss
+$IGrayShades: (
+    50: '',
+    100: '',
+    200: '',
+    300: '',
+    400: '',
+    500: '',
+    600: '',
+    700: '',
+    800: '',
+    900: '',
+);
+```
+
 
 ### IColorShades
 
 _**IColorShades**_ is a map, consisting of all the shades of the gray that we enumerated above and additional accent shades - **A100, A200, A400, and A700**.
 
+```scss
+$IColorShades: map.merge(
+    $IGrayShades,
+    (
+        'A100': '',
+        'A200': '',
+        'A400': '',
+        'A700': '',
+    )
+);
+```
+
 
 ### IPaletteColors
 
-_**IPaletteColors**_ is a map where all palette colors are mapped with their corresponding color shades.``
+_**IPaletteColors**_ is a map where all palette colors are mapped with their corresponding color shades.
+
+```scss
+$IPaletteColors: (
+    primary: $IColorShades,
+    secondary: $IColorShades,
+    gray: $IGrayShades,
+    surface: $IColorShades,
+    info: $IColorShades,
+    success: $IColorShades,
+    warn: $IColorShades,
+    error: $IColorShades,
+);
+```
