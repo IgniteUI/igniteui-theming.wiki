@@ -85,7 +85,18 @@ See https://www.w3.org/TR/WCAG20-TECHS/G17.html#G17-tests.
 
 ### Palette mixin
 
-The _**palette mixin**_ generates CSS variables for a given palette. It accepts two arguments - the palette and weather contrast colors should be included or not(they're included by default).
+The _**palette mixin**_ generates CSS variables for a given palette. It accepts two arguments - the palette and weather contrast colors should be included or not(they're included by default). It basically generates hue, saturation, lightness, and alpha variables for each color and then creates the variants by multiplying these variables by certain values, which you can find in the _**multipliers.scss**_ file.
+
+```scss
+//Example for #0D6DFD as primary color
+
+--ig-primary-h: 216deg;
+--ig-primary-s: 98%;
+--ig-primary-l: 52%;
+--ig-primary-a: 1;
+--ig-primary-500: var(--ig-primary-h), var(--ig-primary-s), var(--ig-primary-l);
+--ig-primary-500-contrast: black;
+```
 
 
 # Color Types
