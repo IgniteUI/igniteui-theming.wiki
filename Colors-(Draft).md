@@ -94,8 +94,14 @@ The _**palette mixin**_ generates CSS variables for a given palette. It accepts 
 --ig-primary-s: 98%;
 --ig-primary-l: 52%;
 --ig-primary-a: 1;
+...
+--ig-primary-400: var(--ig-primary-h), calc(var(--ig-primary-s) * .875), calc(var(--ig-primary-l) * 1.08);
+--ig-primary-400-contrast: black;
 --ig-primary-500: var(--ig-primary-h), var(--ig-primary-s), var(--ig-primary-l);
 --ig-primary-500-contrast: black;
+--ig-primary-600: var(--ig-primary-h), calc(var(--ig-primary-s) * 1.26), calc(var(--ig-primary-l) * .89);
+--ig-primary-600-contrast: white;
+...
 ```
 
 
