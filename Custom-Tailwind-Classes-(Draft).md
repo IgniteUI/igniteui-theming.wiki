@@ -14,14 +14,14 @@ Once Tailwind is set up, import both Tailwind and the Ignite UI theming configur
 
 ```css
 @import 'tailwindcss';
-@import 'node_modules/igniteui-theming/tailwind/theme.css';
+@import 'igniteui-theming/tailwind/theme';
 ```
 
-If your project uses `sass` for styling, you should import the `theme.scss` from the sass folder.
+If your project uses `sass` for styling:
 
 ```scss
 @import "tailwindcss";
-@import "node_modules/igniteui-theming/sass/tailwind/theme.scss";
+@use "/igniteui-theming/tailwind/theme";
 ```
 
 >Ensure these paths resolve correctly from node_modules.
@@ -59,9 +59,9 @@ Based on [Igniteui UI Elevations](https://www.infragistics.com/products/ignite-u
 
 ### Typography Utility Classes
 
-* `type-style-h1`, `type-style-h2`, ..., `type-style-body-2`, etc.
-
-Applies all font properties (size, weight, spacing, line-height) according to the [Ignite UI type scale](https://www.infragistics.com/products/ignite-ui-angular/angular/components/themes/typography)
+* `font-ig` - applies the default font family defined in the design schema. Add this class to a top-level container to apply it across your entire application.
+* `text-base` - Sets the base font size, useful when you want a consistent starting point for text sizing.
+* `type-style-h1`, `type-style-h2`, ..., `type-style-body-2`, etc. - applies all font properties (size, weight, spacing, line-height) according to the [Ignite UI type scale](https://www.infragistics.com/products/ignite-ui-angular/angular/components/themes/typography)
 
 **NOTE: The typography utility classes work only when not nested inside an `ig-typography` block.**
 
