@@ -40,6 +40,18 @@
    - [11. Token Enrichment Process](#11-token-enrichment-process)
    - [12. Complex Dimension Value Structure](#12-complex-dimension-value-structure)
    - [13. Token Naming Conventions and Semantic Standards](#13-token-naming-conventions-and-semantic-standards)
+      - [13.1 Token Path Structure](#131-token-path-structure)
+      - [13.2 Properties Vocabulary](#132-properties-vocabulary)
+      - [13.3 States Vocabulary](#133-states-vocabulary)
+      - [13.4 Component Parts (Anatomy)](#134-component-parts-anatomy)
+      - [13.5 Border Token Structure](#135-border-token-structure)
+      - [13.6 Figma Variable Naming Rules](#136-figma-variable-naming-rules)
+      - [13.7 Variants, Sizes, and Modes](#137-variants-sizes-and-modes)
+      - [13.8 Complete Component Example: Button](#138-complete-component-example-button)
+      - [13.9 Complete Component Example: Input](#139-complete-component-example-input)
+      - [13.10 Validation Rules](#1310-validation-rules)
+      - [13.11 Naming Examples: Correct vs Incorrect](#1311-naming-examples-correct-vs-incorrect)
+      - [13.12 Decision Summary](#1312-decision-summary)
 
 ## Owned by
 Product Design Team
@@ -599,6 +611,12 @@ $button: (
           dark: '#5B8DEF'
         )
       )
+    ),
+    error: (
+        hover: (
+        )
+        active: ()
+        focus: ()
     )
   )
 );
@@ -724,71 +742,474 @@ writeJSON('components.enriched.json', enrichedTokens);
 - Show this structure in the "Example JSON Excerpt" section (line 210+)
 
 ### 13. Token Naming Conventions and Semantic Standards
-**Context**: The specification doesn't establish consistent naming conventions for token properties across the design system, leading to potential confusion and inconsistency (e.g., "background" vs "fill", "foreground" vs "text-color").
 
-**Needed**:
-- Define a comprehensive naming convention glossary for common token properties:
-  - **Background colors**: Always use `background` (not `fill`, `bg`, or `backgroundColor`)
-  - **Text/content colors**: Always use `foreground` (not `text-color`, `color`, or `text`)
-  - **Border properties**: Use `border` namespace (e.g., `border.color`, `border.width`, `border.radius`)
-  - **Interactive states**: Standardize on `idle`, `hover`, `pressed`, `disabled`, `focused` (not `default`, `active`, `hovered`, etc.)
-  - **Sizing variations**: Use `small`, `medium`, `large` (not `sm`, `md`, `lg` or `s`, `m`, `l`)
-  - **Spacing/layout**: Define conventions for `padding`, `margin`, `gap`, etc.
+This section establishes the authoritative naming conventions for design tokens used across Figma variable collections and the Ignite UI Theming package. These conventions ensure consistency between design and development, reduce ambiguity, and enable automated validation.
 
-- Create a design token vocabulary reference table:
+#### 13.1 Token Path Structure
 
-| **Semantic Purpose** | **Standard Token Name** | **Avoid Using** | **Example Path** |
-|---------------------|------------------------|----------------|------------------|
-| Component background | `background` | fill, bg, backgroundColor | `button.background.idle` |
-| Text/icon color | `foreground` | text-color, color, text | `button.foreground.idle` |
-| Border color | `border.color` | outline, stroke | `card.border.color` |
-| Border thickness | `border.width` | border-size, stroke-width | `input.border.width` |
-| Corner rounding | `border.radius` | corner-radius, roundness | `button.border.radius` |
-| Drop shadow | `shadow` | elevation, box-shadow | `card.shadow.default` |
-| Spacing inside | `padding` | inner-spacing, inset | `button.padding` |
-| Spacing between | `gap` | spacing, margin-between | `stack.gap` |
+All component tokens follow this hierarchical structure:
 
-- Document naming structure rules:
-  - Use **dot notation** for hierarchy: `component.property.state`
-  - Use **lowercase with hyphens** for multi-word names: `text-field`, `drop-down`
-  - Place **state** last in the path: `background.idle` not `idle.background`
-  - Use **singular** names: `button` not `buttons`, `shadow` not `shadows`
+```
+component[.part].property[.state]
+```
 
-- Specify Figma variable naming enforcement:
-  - How should designers structure variable names in Figma to match these conventions?
-  - Should there be linting/validation in the Figma plugin to enforce standards?
-  - Document the transformation if Figma naming differs from output token naming
+| Segment | Required | Description | Examples |
+|---------|----------|-------------|----------|
+| **component** | Yes | Component name in kebab-case | `button`, `text-field`, `date-picker` |
+| **part** | No | Component anatomy element (omit for root element) | `icon`, `label`, `header`, `overlay` |
+| **property** | Yes | Visual property being styled | `background`, `foreground`, `border`, `shadow` |
+| **state** | No | Interaction or synthetic state | `idle`, `hover`, `pressed`, `focused`, `disabled` |
 
-- Add examples section showing correct vs. incorrect naming:
+**Format by context:**
+- **Figma**: Use slash (`/`) as delimiter → `button/background/idle`
+- **DTCG JSON**: Nested object hierarchy
+- **CSS Variables**: Hyphen-delimited → `--button-background-idle`
 
-**Correct:**
+#### 13.2 Properties Vocabulary
+
+Use only these standard property names. The Figma plugin will warn on non-standard terms.
+
+##### 13.2.1 Color Properties
+
+| Standard Term | Avoid | Description | Example Path |
+|--------------|-------|-------------|--------------|
+| `background` | fill, bg, surface, backgroundColor | Background color of element | `button/background/idle` |
+| `foreground` | text, color, content, text-color | Color of text and icons | `button/label/foreground/idle` |
+
+##### 13.2.2 Border Properties
+
+| Standard Term | Avoid | Description | Example Path |
+|--------------|-------|-------------|--------------|
+| `border/color` | outline, stroke, borderColor | Border color | `card/border/color/idle` |
+| `border/width` | border-size, thickness, stroke-width | Border thickness | `input/border/width` |
+| `border/radius` | corner-radius, roundness, corners | Corner rounding | `button/border/radius` |
+| `border/radius/block-start` | top-left/top-right based on direction | Corner rounding | `button/border/block-start` |
+| `border/style` | - | Border style (solid, dashed) | `input/border/style` |
+
+##### 13.2.3 Shadow Properties
+
+| Standard Term | Avoid | Description | Example Path |
+|--------------|-------|-------------|--------------|
+| `shadow` | elevation, depth, box-shadow | Drop shadow | `card/shadow/idle` |
+
+##### 13.2.4 Spacing Properties
+
+| Standard Term | Avoid | Description | Example Path |
+|--------------|-------|-------------|--------------|
+| `padding/inline` | padding-x, padding-horizontal | Horizontal (start/end) padding | `button/padding/inline` |
+| `padding/block` | padding-y, padding-vertical | Vertical (top/bottom) padding | `button/padding/block` |
+| `gap` | spacing, margin-between | Space between child elements | `stack/gap` |
+
+##### 13.2.5 Typography Properties
+
+| Standard Term | Avoid | Description | Example Path |
+|--------------|-------|-------------|--------------|
+| `font/size` | text-size, fontSize | Font size | `button/label/font/size` |
+| `font/weight` | text-weight, fontWeight | Font weight | `heading/font/weight` |
+| `font/family` | text-family, fontFamily | Font family | `body/font/family` |
+| `line-height` | leading, lineHeight | Line height | `paragraph/line-height` |
+| `letter-spacing` | tracking, letterSpacing | Letter spacing | `heading/letter-spacing` |
+
+##### 13.2.6 Other Properties
+
+| Standard Term | Avoid | Description | Example Path |
+|--------------|-------|-------------|--------------|
+| `opacity` | alpha, transparency | Transparency values | `overlay/opacity` |
+| `size` | dimension, width, height | Explicit dimensions | `avatar/size` |
+| `min-size` / `max-size` | - | Constraint dimensions | `icon/min-size` |
+
+##### 13.2.7 Unified Terms Reference
+
+| Common Alternatives | Unified Term | Description |
+|--------------------|--------------|-------------|
+| fill, bg, backgroundColor, surface | `background` | All background-related tokens |
+| text, color, content, text-color | `foreground` | Content color (text, icons) |
+| outline, stroke, borderColor | `border` | Namespace for border tokens |
+| elevation, depth, box-shadow | `shadow` | Shadow and depth styling |
+| font, typography, textStyle | `font` | Typography tokens |
+| alpha, transparency | `opacity` | Transparency values |
+| animation, duration, ease, timing | `motion` | Animation and timing values |
+
+#### 13.3 States Vocabulary
+
+##### 13.3.1 Interactive States (Native)
+
+These states correspond to user interactions and map to CSS pseudo-classes:
+
+| Standard Term | Avoid | CSS Equivalent | Description |
+|--------------|-------|----------------|-------------|
+| `idle` | default, rest, normal, base | `:not(:hover):not(:active)...` | Default state, no interaction |
+| `hover` | hovered, over, mouseover | `:hover` | Mouse pointer over element |
+| `pressed` | active, clicked, pressing | `:active` | Element being clicked/pressed |
+| `focused` | focus | `:focus-visible` | Keyboard focus visible |
+| `disabled` | inactive, off | `:disabled`, `[aria-disabled]` | Non-interactive state |
+
+##### 13.3.2 Synthetic States (Application-specific)
+
+These states are controlled by application logic, not direct user interaction:
+
+| Standard Term | Description | Example Path |
+|--------------|-------------|--------------|
+| `selected` | Currently selected item | `list-item/background/selected` |
+| `active` | Active/current navigation item | `nav-item/background/active` |
+| `error` | Error/invalid validation state | `input/border/color/error` |
+| `success` | Success/valid validation state | `input/border/color/success` |
+| `warning` | Warning state | `badge/background/warning` |
+| `info` | Informational state | `alert/background/info` |
+| `open` | Expanded/opened state | `dropdown/indicator/foreground/open` |
+| `checked` | Checked/toggled on | `checkbox/indicator/background/checked` |
+| `unchecked` | Unchecked/toggled off | `checkbox/indicator/background/unchecked` |
+| `indeterminate` | Partially checked | `checkbox/indicator/background/indeterminate` |
+| `loading` | Loading/processing state | `button/background/loading` |
+| `current` | Current item in sequence | `stepper/indicator/background/current` |
+| `completed` | Completed step/item | `stepper/indicator/background/completed` |
+
+##### 13.3.3 State Combinations
+
+When combining synthetic and interactive states, use this order:
+
+```
+[synthetic-state]-[interactive-state]
+```
+
+**Examples:**
+- `button/background/error-hover` → Error state + hover interaction
+- `input/border/color/error-focused` → Error state + focused interaction
+- `checkbox/indicator/background/checked-hover` → Checked state + hover interaction
+
+#### 13.4 Component Parts (Anatomy)
+
+When a component has multiple visual elements, use explicit part names:
+
+| Part Name | Description | Example |
+|-----------|-------------|---------|
+| *(omitted)* | Root element of component | `button/background/idle` |
+| `label` | Text label element | `button/label/foreground/idle` |
+| `icon` | Icon element | `button/icon/foreground/idle` |
+| `prefix` | Leading/prefix element | `input/prefix/foreground` |
+| `suffix` | Trailing/suffix element | `input/suffix/foreground` |
+| `header` | Header section | `card/header/background` |
+| `content` | Main content area | `dialog/content/background` |
+| `footer` | Footer section | `card/footer/background` |
+| `overlay` | Overlay/backdrop element | `dialog/overlay/background` |
+| `indicator` | State indicator (checkmarks, arrows) | `checkbox/indicator/foreground` |
+| `track` | Track element (sliders, toggles) | `slider/track/background` |
+| `thumb` | Draggable thumb element | `slider/thumb/background` |
+| `separator` | Divider/separator line | `menu/separator/background` |
+| `value` | Usually text generated via user interaction (typing, selection, etc.) | `input/value/foreground` |
+| `placeholder` | Placeholder content | `input/placeholder/foreground` |
+| `helper` | Helper text element | `input/helper/foreground` |
+| `counter` | Character/item counter | `input/counter/foreground` |
+
+**Rules for parts:**
+1. **Omit part for root element** - `button/background/idle` (not `button/root/background/idle`)
+2. **Use explicit parts _ONLY_ when needed** - When a component has distinct visual elements with their own styling
+3. **Parts inherit component context** - `button/icon/foreground` refers to the icon inside the button
+
+#### 13.5 Border Token Structure
+
+Border tokens use a nested structure under the `border` namespace:
+
+| Token Path | Type | Description | Stateful? |
+|------------|------|-------------|-----------|
+| `{component}/border/color[/state]` | color | Border stroke color | Yes |
+| `{component}/border/width` | dimension | Border thickness | Usually no |
+| `{component}/border/radius` | dimension | Corner rounding | Usually no |
+| `{component}/border/style` | string | Border style (solid, dashed) | Usually no |
+
+**Complete example for input component:**
+
+```
+input/border/color/idle
+input/border/color/hover
+input/border/color/focused
+input/border/color/disabled
+input/border/color/error
+input/border/color/error-focused
+input/border/width
+input/border/radius
+```
+
+#### 13.6 Figma Variable Naming Rules
+
+##### 13.6.1 Format
+
+In Figma, use **slash (`/`) as the delimiter** to create visual groups:
+
+```
+{component}/{part?}/{property}/{subproperty?}/{state?}
+```
+
+##### 13.6.2 Rules for Designers
+
+| Rule | Correct | Incorrect |
+|------|---------|-----------|
+| Use **lowercase kebab-case** for all segments | `text-field/border/color/focused` | `TextField/Border/Color/Focused` |
+| Use **slash (/)** as delimiter | `button/background/hover` | `button-background-hover`, `button.background.hover` |
+| **Omit part** for root element properties | `button/background/idle` | `button/root/background/idle` |
+| **Place state last** in the path | `button/background/hover` | `button/hover/background` |
+| Use **standard vocabulary only** | `button/foreground/idle` | `button/text-color/default` |
+| Use **singular names** | `button`, `shadow` | `buttons`, `shadows` |
+| Include **full path** for stateful properties | `button/background/idle` | `button/background` (ambiguous, the button is a stateful component) |
+| **Non-stateful properties** omit state suffix | `avatar/background` | `avatar/background/idle` |
+
+Note: If the component is stateless(like the avatar), simply omit the state segment.
+
+##### 13.6.3 Figma Collection Organization
+
+Tokens should be organized into these Figma variable collections:
+
+| Collection | Contents | Modes |
+|------------|----------|-------|
+| **Colors** | Primitive color palette (gray, primary, etc.) | Light, Dark |
+| **Typography** | Font sizes, weights, families, line-heights | Default (or scale modes) |
+| **Spacing** | Spacing scale values | Default |
+| **Shadows** | Shadow definitions | Light, Dark |
+| **Components** | Component-specific semantic tokens | Light, Dark |
+
+#### 13.7 Variants, Sizes, and Modes
+
+These variations are handled via **separate token sets or Figma modes**, not in the token path:
+
+| Variation Type | Handling Strategy | Example |
+|----------------|-------------------|---------|
+| **Variants** (primary, outlined, ghost) | Separate Figma collections per variant | `Components - Primary`, `Components - Outlined` |
+| **Sizes** (small, medium, large) | Separate Figma collections or modes | `Components - Small`, `Components - Large` |
+| **Themes** (light, dark) | Figma modes on the collections | Light/Dark modes |
+
+This approach keeps token paths clean and prevents combinatorial explosion.
+
+#### 13.8 Complete Component Example: Button
+
+##### 13.8.1 Figma Variables
+
+```
+button/background/idle
+button/background/hover
+button/background/pressed
+button/background/focused
+button/background/disabled
+
+button/foreground/idle
+button/foreground/hover
+button/foreground/pressed
+button/foreground/focused
+button/foreground/disabled
+
+button/icon/foreground/idle
+button/icon/foreground/hover
+button/icon/foreground/pressed
+button/icon/foreground/focused
+button/icon/foreground/disabled
+
+button/label/foreground/idle
+button/label/foreground/hover
+button/label/foreground/pressed
+button/label/foreground/focused
+button/label/foreground/disabled
+
+button/border/color/idle
+button/border/color/hover
+button/border/color/pressed
+button/border/color/focused
+button/border/color/disabled
+button/border/width
+button/border/radius
+
+button/shadow/idle
+button/shadow/hover
+button/shadow/pressed
+button/shadow/focused
+
+button/padding/inline
+button/padding/block
+button/gap
+```
+
+##### 13.8.2 Resulting DTCG JSON
+
+```json
+{
+  "button": {
+    "$description": "Button component tokens",
+    "background": {
+      "idle": { "$type": "color", "$value": "{colors.primary.500}", "$description": "Default button background" },
+      "hover": { "$type": "color", "$value": "{colors.primary.600}" },
+      "pressed": { "$type": "color", "$value": "{colors.primary.700}" },
+      "focused": { "$type": "color", "$value": "{colors.primary.500}" },
+      "disabled": { "$type": "color", "$value": "{colors.gray.200}" }
+    },
+    "foreground": {
+      "idle": { "$type": "color", "$value": "{colors.white}" },
+      "disabled": { "$type": "color", "$value": "{colors.gray.400}" }
+    },
+    "icon": {
+      "foreground": {
+        "idle": { "$type": "color", "$value": "{colors.white}" },
+        "disabled": { "$type": "color", "$value": "{colors.gray.400}" }
+      }
+    },
+    "label": {
+      "foreground": {
+        "idle": { "$type": "color", "$value": "{colors.white}" },
+        "disabled": { "$type": "color", "$value": "{colors.gray.400}" }
+      }
+    },
+    "border": {
+      "color": {
+        "idle": { "$type": "color", "$value": "transparent" },
+        "focused": { "$type": "color", "$value": "{colors.primary.800}" }
+      },
+      "width": { "$type": "dimension", "$value": { "value": 1, "unit": "px" } },
+      "radius": { "$type": "dimension", "$value": { "value": 4, "unit": "px" } }
+    },
+    "shadow": {
+      "idle": { "$type": "shadow", "$value": "none" },
+      "hover": { "$type": "shadow", "$value": "{shadows.sm}" }
+    },
+    "padding": {
+      "inline": { "$type": "dimension", "$value": { "value": 16, "unit": "px" } },
+      "block": { "$type": "dimension", "$value": { "value": 8, "unit": "px" } }
+    },
+    "gap": { "$type": "dimension", "$value": { "value": 8, "unit": "px" } }
+  }
+}
+```
+
+#### 13.9 Complete Component Example: Input
+
+##### 13.9.1 Figma Variables
+
+```
+input/background/idle
+input/background/hover
+input/background/focused
+input/background/disabled
+input/background/error
+input/background/error-focused
+
+input/foreground/idle
+input/foreground/disabled
+
+input/placeholder/foreground/idle
+input/placeholder/foreground/disabled
+
+input/prefix/foreground/idle
+input/prefix/foreground/disabled
+
+input/suffix/foreground/idle
+input/suffix/foreground/disabled
+
+input/helper/foreground/idle
+input/helper/foreground/error
+
+input/border/color/idle
+input/border/color/hover
+input/border/color/focused
+input/border/color/disabled
+input/border/color/error
+input/border/color/error-focused
+input/border/width
+input/border/radius
+
+input/padding/inline
+input/padding/block
+input/gap
+```
+
+#### 13.10 Validation Rules
+
+The Figma export plugin should validate token names and report issues:
+
+##### 13.10.1 Errors (Block Export)
+
+| Rule | Message |
+|------|---------|
+| Incorrect casing | "Use lowercase kebab-case: 'text-field' not 'TextField'" |
+| Invalid delimiter | "Use slash (/) as delimiter in Figma variable names" |
+
+##### 13.10.2 Warnings (Export with Notification)
+
+| Rule | Message |
+|------|---------|
+| Unknown property name | "Property 'fill' not recognized. Did you mean 'background'?" |
+| Invalid state name | "State 'hovered' not recognized. Did you mean 'hover'?" |
+| Unknown component part | "Part 'body' not in standard list. Consider 'content'." |
+| Missing state for stateful property | "Color property missing state suffix. Use 'idle' for default state." |
+| Non-standard variant in path | "Variant 'primary' found in token path. Variants should use separate collections." |
+
+#### 13.11 Naming Examples: Correct vs Incorrect
+
+##### Correct
+
 ```json
 {
   "button": {
     "background": {
       "idle": { "$type": "color", "$value": "#2D6AE3" },
-      "hover": { "$type": "color", "$value": "#1E5BBF" }
+      "hover": { "$type": "color", "$value": "#1E5BBF" },
+      "pressed": { "$type": "color", "$value": "#174A9E" }
     },
     "foreground": {
       "idle": { "$type": "color", "$value": "#FFFFFF" }
+    },
+    "icon": {
+      "foreground": {
+        "idle": { "$type": "color", "$value": "#FFFFFF" }
+      }
+    },
+    "border": {
+      "radius": { "$type": "dimension", "$value": { "value": 4, "unit": "px" } }
     }
   }
 }
 ```
 
-**Incorrect (mixed conventions):**
+##### Incorrect (Mixed Conventions)
+
 ```json
 {
   "button": {
     "fill": {
       "default": { "$type": "color", "$value": "#2D6AE3" },
-      "hovered": { "$type": "color", "$value": "#1E5BBF" }
+      "hovered": { "$type": "color", "$value": "#1E5BBF" },
+      "active": { "$type": "color", "$value": "#174A9E" }
     },
     "text-color": {
       "normal": { "$type": "color", "$value": "#FFFFFF" }
-    }
+    },
+    "iconColor": {
+      "base": { "$type": "color", "$value": "#FFFFFF" }
+    },
+    "corner-radius": { "$type": "dimension", "$value": { "value": 4, "unit": "px" } }
   }
 }
 ```
 
-- Reference this standard in the "Naming and Grouping Conventions" section (line 75+)
+| Issue | Problem | Correction |
+|-------|---------|------------|
+| `fill` | Non-standard property | Use `background` |
+| `default`, `normal`, `base` | Non-standard state | Use `idle` |
+| `hovered` | Non-standard state | Use `hover` |
+| `active` | Ambiguous state | Use `pressed` for click state |
+| `text-color` | Non-standard property | Use `foreground` |
+| `iconColor` | camelCase and non-standard | Use `icon/foreground` |
+| `corner-radius` | Non-standard property | Use `border/radius` |
+
+#### 13.12 Decision Summary
+
+| Decision | Convention |
+|----------|------------|
+| Hierarchy structure | `component.part.property.state` |
+| Interactive state names | `idle`, `hover`, `pressed`, `focused`, `disabled` |
+| Variants handling | Separate token sets/collections |
+| Parts granularity | Explicit when component has multiple elements |
+| Root part naming | Omit (implicit) |
+| Content part naming | Separate `icon` and `label` parts |
+| Border structure | `border/color`, `border/width`, `border/radius` |
+| Shadow naming | `shadow/{state}` |
+| Figma delimiter | Slash (`/`) |
+| Multi-word casing | kebab-case |
+| Directional spacing | `inline`/`block` (CSS logical properties) |
+| Sizes | Separate token sets |
+| Namespace prefix | None
